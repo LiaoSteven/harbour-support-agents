@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8072}:8000"
+    environment:
+      SUPPORT_DEMO: ${SUPPORT_DEMO:-1}
+      SUPPORT_REDIS_URL: redis://redis:6379/0
+      SUPPORT_SIGNING_KEY: ${SUPPORT_SIGNING_KEY:-}
+      SUPPORT_ALICE_PASSWORD: ${SUPPORT_ALICE_PASSWORD:-}
+      SUPPORT_BOB_PASSWORD: ${SUPPORT_BOB_PASSWORD:-}
+      SUPPORT_LLM_MODEL: ${SUPPORT_LLM_MODEL:-}
+      SUPPORT_LLM_API_KEY: ${SUPPORT_LLM_API_KEY:-}
+      SUPPORT_LLM_BASE_URL: ${SUPPORT_LLM_BASE_URL:-https://api.openai.com/v1}
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - audit-data:/app/data
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+    volumes:
+      - redis-data:/data
+volumes:
+  audit-data:
+  redis-data:

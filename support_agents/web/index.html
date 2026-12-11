@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbour Support Agents</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand"><span class="mark" aria-hidden="true">HS</span>Harbour Support</div>
+      <div class="account" id="demo-control" hidden>
+        <label for="account">Demo account</label>
+        <select id="account"><option value="alice">Alice</option><option value="bob">Bob</option></select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>Support operations console</h1>
+    <p class="intro">Run a fictional support case and follow each specialist’s tool receipt.</p>
+    <form id="signin" hidden>
+      <input name="user" aria-label="Username" autocomplete="username" required>
+      <input name="password" aria-label="Password" type="password" autocomplete="current-password" required>
+      <button class="primary">Sign in</button>
+      <p class="status" id="signin-status" role="status"></p>
+    </form>
+    <div class="grid">
+      <div class="stack">
+        <section class="panel" aria-labelledby="case-label">
+          <form id="case">
+            <label id="case-label" class="label" for="message">Customer message</label>
+            <textarea id="message" rows="2" minlength="2" maxlength="600" required placeholder="Enter a support request or choose an example."></textarea>
+            <div class="samples" aria-label="Example cases">
+              <button class="sample" type="button" data-example="combined">Order + refund</button>
+              <button class="sample" type="button" data-example="followup">Follow-up</button>
+              <button class="sample" type="button" data-example="other">Unavailable order</button>
+            </div>
+            <div class="actions">
+              <button id="new-session" class="secondary" type="button" disabled>New session</button>
+              <button id="run" class="primary" disabled>Run case</button>
+            </div>
+            <p id="run-status" class="status" role="status"></p>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="result-heading">
+          <div class="split"><h2 id="result-heading">Support response</h2><span id="result-status" class="meta"></span></div>
+          <p id="submitted-message" class="subtitle" hidden></p>
+          <p id="answer" class="answer empty" aria-live="polite">The reviewed response will appear here.</p>
+        </section>
+      </div>
+      <aside class="panel trace" aria-labelledby="trace-heading">
+        <div class="split"><h2 id="trace-heading">Run trace</h2><span id="memory" class="meta"></span></div>
+        <p id="run-id" class="meta run-id" hidden></p>
+        <p id="trace-empty" class="empty">Run a case to see routing, MCP receipts and the review.</p>
+        <ol id="trace-list" aria-live="polite"></ol>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
